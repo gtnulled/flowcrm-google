@@ -1,0 +1,76 @@
+<div class="flex h-screen w-full bg-[#f3f4f6]">
+  
+  <!-- Section 2.2: Onboarding Overlay -->
+  @if (!db.settings().onboardingCompleted) {
+    <app-onboarding class="z-50" />
+  }
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white border-r border-gray-200 flex flex-col shadow-sm z-20">
+    <div class="p-6 flex items-center space-x-3 border-b border-gray-100">
+      <div class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center text-white font-bold shadow-green-200 shadow-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M4 11v2a8 8 0 0 0 16 0v-2"/><path d="M12 22v-4"/><path d="M8 18h8"/></svg>
+      </div>
+      <span class="text-xl font-bold text-gray-800 tracking-tight">FlowBot CRM</span>
+    </div>
+
+    <nav class="p-4 space-y-1 flex-1 overflow-y-auto">
+      @for (item of menuItems; track item.id) {
+        <button 
+          (click)="setView(item.id)"
+          [class.bg-green-50]="db.currentView() === item.id"
+          [class.text-green-700]="db.currentView() === item.id"
+          [class.text-gray-500]="db.currentView() !== item.id"
+          class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium transition-all hover:bg-gray-50 group">
+          <svg class="w-5 h-5 group-hover:text-green-600 transition-colors" [innerHTML]="item.icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+          <span>{{ item.label }}</span>
+        </button>
+      }
+    </nav>
+
+    <div class="p-4 border-t border-gray-100">
+      <div class="flex items-center space-x-3 p-2 rounded-lg bg-gray-50">
+        <img src="https://picsum.photos/id/433/40/40" class="w-8 h-8 rounded-full">
+        <div>
+          <p class="text-xs font-bold text-gray-800">{{ db.settings().name }}</p>
+          <p class="text-[10px] text-gray-500">Admin</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 overflow-hidden relative">
+    @switch (db.currentView()) {
+      @case ('dashboard') {
+        <app-dashboard class="h-full overflow-y-auto block" />
+      }
+      @case ('inbox') {
+        <app-inbox class="h-full block" />
+      }
+      @case ('contacts') {
+        <app-contacts class="h-full overflow-y-auto block" />
+      }
+      @case ('flows') {
+        <app-flow-builder class="h-full block" />
+      }
+      @case ('appointments') {
+        <app-appointments class="h-full overflow-y-auto block" />
+      }
+      @case ('reports') {
+        <app-reports class="h-full overflow-y-auto block" />
+      }
+      @case ('team') {
+        <app-team class="h-full overflow-y-auto block" />
+      }
+      @case ('settings') {
+        <app-settings class="h-full overflow-y-auto block" />
+      }
+      @default {
+        <div class="flex items-center justify-center h-full text-gray-400">
+           Em construção...
+        </div>
+      }
+    }
+  </main>
+</div>
